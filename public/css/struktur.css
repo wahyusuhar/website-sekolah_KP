@@ -1,0 +1,263 @@
+/* Struktur Organisasi CSS */
+.staff-card {
+    background: white;
+    padding: 2rem 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    margin-bottom: 1.5rem;
+}
+
+.staff-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.staff-image {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.staff-image img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border: 4px solid #f8f9fa;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-radius: 50%;
+}
+
+.staff-info {
+    text-align: center;
+}
+
+.staff-info h4, .staff-info h5 {
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.staff-info .text-primary {
+    color: #007bff !important;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.staff-info .text-muted {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.staff-info .text-secondary {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #6c757d;
+}
+
+/* Organizational Chart */
+.org-chart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 2rem 0;
+}
+
+.org-level {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.org-node {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    margin: 0 1rem;
+    min-width: 200px;
+    position: relative;
+}
+
+.org-node::before {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 15px;
+    background: #007bff;
+}
+
+.org-node h5 {
+    margin-bottom: 0.5rem;
+    color: #2c3e50;
+}
+
+.org-node p {
+    margin-bottom: 0;
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+/* Section Headers */
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-header h2 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.section-header h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #007bff, #6c757d);
+    border-radius: 2px;
+}
+
+.section-header p {
+    color: #6c757d;
+    font-size: 1.1rem;
+}
+
+/* CTA Box */
+.cta-box {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 3rem;
+    border-radius: 20px;
+    color: white;
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.cta-box h3 {
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.cta-box p {
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+/* Animation Classes */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .staff-image img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .staff-card {
+        padding: 1.5rem 1rem;
+    }
+
+    .org-level {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .org-node {
+        margin: 0.5rem 0;
+        min-width: auto;
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .cta-box {
+        padding: 2rem 1rem;
+    }
+
+    .cta-box .btn {
+        margin-bottom: 0.5rem;
+        display: block;
+        width: 100%;
+    }
+
+    .cta-box .btn + .btn {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .staff-image img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .section-header h2 {
+        font-size: 1.8rem;
+    }
+
+    .section-header p {
+        font-size: 1rem;
+    }
+}
+
+/* Hover Effects */
+.staff-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.staff-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0,123,255,0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.staff-card:hover::before {
+    left: 100%;
+}
+
+/* Loading Animation */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.staff-card.loading {
+    animation: pulse 2s infinite;
+}
+
+/* Print Styles */
+@media print {
+    .staff-card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        page-break-inside: avoid;
+    }
+
+    .cta-box, .org-chart {
+        display: none;
+    }
+}

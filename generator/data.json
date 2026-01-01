@@ -1,0 +1,23 @@
+{
+  "siteTitle": "Sekolah Contoh",
+  "announcements": [
+    {"title":"Libur Nasional","date":"2025-12-25","content":"Sekolah libur nasional."},
+    {"title":"Pembagian Raport","date":"2025-06-10","content":"Pembagian raport dilaksanakan..."}
+  ],
+  "gallery": [
+    {"src":"images/kegiatan1.jpg","alt":"Kegiatan 1","caption":"Upacara bendera"},
+    {"src":"images/kegiatan2.jpg","alt":"Kegiatan 2","caption":"Kelas seni"}
+  ],
+  "ppdb": {
+    "description":"Penerimaan peserta didik baru dibuka setiap tahun.",
+    "requirements":["Fotokopi akta kelahiran","Fotokopi kartu keluarga","Pas foto 3x4"]
+  },
+  "activities": [
+    {"title":"Kegiatan Ekskul","date":"2025-03-01","summary":"Ekstrakurikuler dilaksanakan setiap Jumat."}
+  ],
+  "contact": {
+    "address":"Jl. Pendidikan No.1",
+    "phone":"(021) 555-1234",
+    "email":"info@sekolahcontoh.sch.id"
+  }
+}
